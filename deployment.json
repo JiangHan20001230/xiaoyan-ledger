@@ -1,0 +1,19 @@
+{
+  "primary_url": "https://jianghan20001230.github.io/xiaoyan-ledger/",
+  "primary_host": "github-pages",
+  "repository": "https://github.com/JiangHan20001230/xiaoyan-ledger",
+  "mirrors": [
+    {
+      "url": "https://xiaoyan-ledger.deed.page/",
+      "host": "deed.page",
+      "expires_at": null,
+      "note": "Free static hosting; permanent design with no TTL but no SLA; small published-with badge."
+    },
+    {
+      "url": "https://xiaoyanapp-13e0ut7gt2.brewpage.app/",
+      "host": "brewpage.app",
+      "expires_at": "2027-01-24T07:25:40Z",
+      "note": "Temporary emergency mirror only; expires on the date above."
+    }
+  ]
+}

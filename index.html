@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#F4EFE5">
+  <meta name="description" content="小盐账本 —— 一部手机，一本只属于你的温柔流水账。">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="小盐">
+  <meta property="og:title" content="小盐账本 · 把每一笔小日子记下来">
+  <meta property="og:description" content="一个不需要注册、数据只留在手机里的轻盈记账本。">
+  <meta property="og:type" content="website">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg">
+  <link rel="apple-touch-icon" href="./icons/icon-180.png">
+  <title>小盐账本 · 把每一笔小日子记下来</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="ambient-word" aria-hidden="true">小盐</div>
+  <div class="ambient ambient-one" aria-hidden="true"></div>
+  <div class="ambient ambient-two" aria-hidden="true"></div>
+
+  <aside class="desktop-intro" aria-hidden="true">
+    <p class="intro-kicker"><span></span> XIAOYAN LEDGER</p>
+    <h1>把每一笔<br><em>小日子</em>，<br>认真记下来。</h1>
+    <p class="intro-copy">不用注册，不用联网，不用把生活交给算法。<br>只在一个属于你的小账本里，慢慢看清日子。</p>
+    <div class="intro-pills">
+      <span>手机优先</span>
+      <span>本地私密</span>
+      <span>离线可用</span>
+    </div>
+    <div class="intro-foot">
+      <span class="intro-seal">盐</span>
+      <span>生活有盐，日子有味。</span>
+    </div>
+  </aside>
+
+  <div class="app-shell" id="app-shell">
+    <main class="app-screen" id="screen" tabindex="-1"></main>
+    <nav class="bottom-nav" id="bottom-nav" aria-label="主导航"></nav>
+  </div>
+
+  <div id="overlay-root"></div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <input id="import-file" type="file" accept="application/json,.json" hidden>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
