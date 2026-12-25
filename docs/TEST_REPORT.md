@@ -34,7 +34,7 @@
 
 ## iPhone 相关增强验证
 
-`scripts/e2e-ios.cjs` 用 WebKit + iPhone 18 Safari UA 跑了 4 项，全部通过：
+`scripts/e2e-ios.cjs` 用 WebKit + iPhone 18 Safari UA 跑了 4 项，全部通过（也在 GitHub Pages 主地址上复跑通过）：
 
 - 引导页显示「先装进 iPhone 桌面，再开始记」的安装提示；
 - Service Worker 已 activated 且 controller 接管页面，核心缓存包含 styles/app/manifest；
@@ -43,23 +43,22 @@
 
 说明：Playwright WebKit 的离线标志会在 reload 时抛内部错误，因此「断网刷新仍可打开」由 Chromium 套件 + 真实公网 HTTPS smoke test 验证；这不是应用代码错误。
 
-## 公共 HTTPS 站点 smoke test
+## 公共 HTTPS 站点 smoke test（GitHub Pages 主地址）
 
-`scripts/e2e-hosted.cjs` 对 `https://xiaoyan-ledger.deed.page/`（deed.page v4）跑通：
+主地址：`https://jianghan20001230.github.io/xiaoyan-ledger/`，公开仓库：`https://github.com/JiangHan20001230/xiaoyan-ledger`。
 
-- HTTPS 首次加载、`manifest.json` 链接、`deed-hosted` 布局 class；
-- Service Worker 接管 → 切 offline → reload，引导页仍可从缓存打开；
-- 首页加载后，免费托管的小标识与底部导航按钮无重叠；
-- **断网状态下记一笔 → 断网 reload**，首页仍显示该笔，`localStorage` 也保留正确金额；
-- 全流程无 console error / pageerror。
+- 完整的 15 项 `scripts/e2e.cjs` 回归直接对 GitHub Pages URL 复跑：**ALL PASS**；
+- `scripts/e2e-ios.cjs` 的 4 项 iPhone WebKit 检查对 GitHub Pages URL 复跑：**ALL PASS**；
+- `scripts/e2e-hosted.cjs` 对 GitHub Pages URL 跑通：HTTPS 加载、manifest.json、Service Worker 接管、切 offline 后 reload 引导页、**断网记一笔→断网 reload 仍在**，全流程无 console error / pageerror；
+- GitHub Pages 构建状态接口显示 `status: built`，`https_enforced: true`。
 
-此外，公网节点检查服务 check-host.net 的日本、荷兰、阿塞拜疆、俄罗斯 4 个节点对 `https://xiaoyan-ledger.deed.page/` 均返回 HTTP 200（TTFB 约 0.06–0.30s）。本机网络到该域名的链路偶尔很慢，属于网络路径波动，与应用本身无关；另备有 30 天 BrewPage 镜像。
+旧的 `https://xiaoyan-ledger.deed.page/` 仍作为镜像保留（v4）。公网节点检查服务 check-host.net 的日本、荷兰、阿塞拜疆、俄罗斯 4 个节点当时均返回 HTTP 200（TTFB 约 0.06–0.30s）；本机网络到该域名的链路偶尔会慢，所以不再作为主地址。BrewPage 那份 30 天镜像 **2027-01-24 到期**，仅作救急备用。
 
 ## 未能自动验证的部分
 
 - 真实 iPhone 的 Safari「添加到主屏幕」点击与长期保存；
 - 真机 Safari 的日期选择器、数字键盘和 `beforeinstallprompt` 互动；
 - 微信内置浏览器「在默认浏览器中打开」的实际跳转；
-- 首次加载时不同运营商网络访问 deed.page 的速度。
+- 不同运营商网络访问 GitHub Pages 的速度（GitHub Pages 在部分地区可能有网络波动，因此保留 deed.page 备用地址）。
 
-**真机 2 分钟验收建议**：用 iPhone Safari 打开 <https://xiaoyan-ledger.deed.page/> → 分享 → 添加到主屏幕 → 从桌面图标打开 → 打开飞行模式 → 记一笔「测试」 → 杀掉 App 再打开，确认这笔还在 → 删除测试笔或清空示例 → 开始使用。
+**真机 2 分钟验收建议**：用 iPhone Safari 打开 <https://jianghan20001230.github.io/xiaoyan-ledger/> → 分享 → 添加到主屏幕 → 从桌面图标打开 → 打开飞行模式 → 记一笔「测试」 → 杀掉 App 再打开，确认这笔还在 → 删除测试笔或清空示例 → 开始使用。

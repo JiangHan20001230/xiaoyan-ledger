@@ -77,9 +77,9 @@ async function main() {
   });
   assert.equal(swInfo.active, 'activated');
   assert.equal(swInfo.controller, true);
-  assert.ok(swInfo.paths.includes('/styles.css'));
-  assert.ok(swInfo.paths.includes('/app.js'));
-  assert.ok(swInfo.paths.includes('/manifest.json'));
+  assert.ok(swInfo.paths.some((item) => item.endsWith('/styles.css')));
+  assert.ok(swInfo.paths.some((item) => item.endsWith('/app.js')));
+  assert.ok(swInfo.paths.some((item) => item.endsWith('/manifest.json')));
 
   // A normal reload confirms the transaction remains in phone-side storage.
   await page.reload({ waitUntil: 'domcontentloaded' });

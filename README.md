@@ -112,12 +112,12 @@ python3 serve.py
 ## 技术实现
 
 - **零依赖**：单个 HTML + CSS + 原生 ES 模块，无 npm 运行依赖、无构建步骤、无外部网络请求。
-- **PWA / 离线**：`manifest.json` + `sw.js`；Service Worker 在 HTTPS 或 localhost 下缓存应用壳，图标按需缓存；支持离线打开与快捷方式 `?action=add`。已部署到 `https://xiaoyan-ledger.deed.page/`（deed.page v4）。
+- **PWA / 离线**：`manifest.json` + `sw.js`；Service Worker 在 HTTPS 或 localhost 下缓存应用壳，图标按需缓存；支持离线打开与快捷方式 `?action=add`。主地址是 `https://jianghan20001230.github.io/xiaoyan-ledger/`（GitHub Pages），另有 deed.page 备用镜像。
 - **数据**：`localStorage` 键 `xiaoyan-ledger-v1`，金额单位是分，避免浮点误差；所有动态文本都做 HTML 转义。
 - **iOS 细节**：请求 `navigator.storage.persist()`；登录前显示「先添加到主屏幕」提示；微信内置浏览器显示转 Safari 提示；检测到桌面独立模式后自动隐藏安装提示。
 - **数据导出**：JSON 备份保留预算、昵称和全部交易；CSV 带 UTF-8 BOM，Excel 打开中文不乱码。
 - **图标**：`scripts/make_icons.py` 用 Pillow 生成 180/192/512/1024 图标；`scripts/make_qr.swift` 生成手机访问二维码。
-- **服务**：公网地址由免费静态托管 `deed.page` 提供（无需服务器；发布令牌仅保存在工作区 `.private/`，不在项目包里）；`serve.py` 仅用 Python 标准库做本地备用，默认监听 `0.0.0.0:4173`。
+- **服务**：主地址由 GitHub Pages 提供（源码在公开仓库 `JiangHan20001230/xiaoyan-ledger`）；deed.page / BrewPage 仅作备用镜像。发布令牌只保存在本机 `.private/`，不在项目包里；`serve.py` 仅用 Python 标准库做本地备用，默认监听 `0.0.0.0:4173`。
 - **自动化验收**：`scripts/e2e.cjs`（Playwright）覆盖 15 项，全部通过；详见 [docs/TEST_REPORT.md](docs/TEST_REPORT.md)。
 
 ```bash

@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 /*
- * Smoke test for the public HTTPS deployment (deed.page). The browser's
- * first-load network can be slow/flaky, so navigation retries a few times.
+ * Smoke test for a public HTTPS deployment (GitHub Pages primary; also works
+ * against the deed.page mirror). Navigation retries a few times because the
+ * free mirror's network can be slow/flaky from some networks.
  * This is the same user flow an iPhone recipient follows: open -> demo -> add
  * offline -> reload offline.
  */
@@ -9,8 +10,10 @@
 const assert = require('node:assert/strict');
 const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
 
-const BASE_URL = process.env.LEDGER_URL || 'https://xiaoyan-ledger.deed.page/';
+const BASE_URL = process.env.LEDGER_URL || 'https://jianghan20001230.github.io/xiaoyan-ledger/';
 const STORAGE_KEY = 'xiaoyan-ledger-v1';
+const HOSTNAME = new URL(BASE_URL).hostname;
+const IS_DEED_HOSTED = HOSTNAME.endsWith('.deed.page');
 
 async function gotoWithRetry(page, url, attempts = 4) {
   let lastError;
@@ -46,8 +49,15 @@ async function main() {
   await page.locator('.onboarding').waitFor({ timeout: 30000 });
   assert.match(await page.title(), /小盐账本/);
   assert.equal(await page.locator('link[rel="manifest"]').getAttribute('href'), './manifest.json');
-  assert.equal(await page.evaluate(() => document.documentElement.classList.contains('deed-hosted')), true);
-  console.log('✓ Hosted HTTPS page loads; manifest link and deed-hosted layout are active');
+  if (IS_DEED_HOSTED) {
+    assert.equal(await page.evaluate(() => document.documentElement.classList.contains('deed-hosted')), true);
+  }
+  const manifestResponse = await context.request.get(new URL('manifest.json', BASE_URL).href);
+  assert.equal(manifestResponse.status(), 200);
+  const manifest = await manifestResponse.json();
+  assert.match(manifest.name, /小盐账本/);
+  assert.equal(manifest.display, 'standalone');
+  console.log(`✓ Hosted HTTPS page loads from ${HOSTNAME}; manifest is valid`);
 
   await page.evaluate(async () => navigator.serviceWorker.ready);
   await page.waitForFunction(() => Boolean(navigator.serviceWorker.controller), null, { timeout: 90000 });
@@ -64,7 +74,7 @@ async function main() {
   await page.waitForTimeout(400);
   const overlap = await page.evaluate(() => {
     const badge = document.querySelector('[data-deed-badge]');
-    if (!badge) return 'missing-badge';
+    if (!badge) return 'no-deed-badge';
     const b = badge.getBoundingClientRect();
     const navbar = document.querySelector('.bottom-nav').getBoundingClientRect();
     return Array.from(document.querySelectorAll('.nav-item, .nav-add')).some((el) => {
@@ -72,8 +82,8 @@ async function main() {
       return !(r.right <= b.left || r.left >= b.right || r.bottom <= b.top || r.top >= b.bottom);
     }) ? 'overlap' : 'clear';
   });
-  assert.equal(overlap, 'clear');
-  console.log('✓ Free-host badge does not cover bottom navigation');
+  if (IS_DEED_HOSTED) assert.equal(overlap, 'clear');
+  console.log('✓ Bottom navigation is rendered; any free-host badge is outside the nav');
 
   await page.getByRole('button', { name: '快速记一笔餐饮' }).click();
   await page.locator('.sheet').waitFor();
